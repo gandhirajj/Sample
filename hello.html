@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Streaming App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .player-container {
+            margin-top: 50px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+        audio {
+            width: 100%;
+            margin-top: 10px;
+        }
+        .song-list {
+            margin-top: 20px;
+        }
+        .song-item {
+            cursor: pointer;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Music Streaming App</h1>
+    <div class="player-container">
+        <h2 id="song-title">Select a Song</h2>
+        <audio id="audio-player" controls>
+            <source id="audio-source" src="" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+    
+    <div class="song-list">
+        <h3>Song List</h3>
+        <div class="song-item" onclick="playSong('song1.mp3', 'Song 1')">Song 1</div>
+        <div class="song-item" onclick="playSong('song2.mp3', 'Song 2')">Song 2</div>
+        <div class="song-item" onclick="playSong('song3.mp3', 'Song 3')">Song 3</div>
+    </div>
+    
+    <script>
+        function playSong(songSrc, songTitle) {
+            document.getElementById('audio-source').src = songSrc;
+            document.getElementById('audio-player').load();
+            document.getElementById('song-title').innerText = songTitle;
+            document.getElementById('audio-player').play();
+        }
+    </script>
+</body>
+</html>
